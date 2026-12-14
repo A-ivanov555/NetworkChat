@@ -1,0 +1,54 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:Chat.Client">
+ <DataTemplate DataType="{x:Type local:Notice}">
+  <Border HorizontalAlignment="Center" CornerRadius="14" Padding="13,5" Background="{DynamicResource NoticeBg}">
+   <TextBlock Text="{Binding Caption}" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource NoticeText}"/>
+  </Border>
+ </DataTemplate>
+ <DataTemplate DataType="{x:Type local:ChatLine}">
+  <DockPanel x:Name="Row" HorizontalAlignment="Left" LastChildFill="True" MaxWidth="590">
+   <Ellipse x:Name="Face" DockPanel.Dock="Left" Width="39" Height="39" Margin="0,0,10,0" VerticalAlignment="Bottom">
+    <Ellipse.Fill><ImageBrush ImageSource="{Binding Avatar}" Stretch="UniformToFill"/></Ellipse.Fill>
+   </Ellipse>
+   <local:MessageBubble x:Name="Bubble" Background="{DynamicResource Paper}" CornerRadius="16,16,16,4" Padding="14,8,14,11" MinWidth="151">
+    <StackPanel>
+     <DockPanel Margin="0,0,0,4">
+      <Button x:Name="Actions" DockPanel.Dock="Right" Visibility="Collapsed" Padding="6,4"
+              FontFamily="Segoe MDL2 Assets" FontWeight="Normal" FontSize="15" Content="&#xE712;"
+              Command="{x:Static local:MainWindow.MoreCommand}" CommandParameter="{Binding}"
+              Foreground="{DynamicResource Secondary}" Margin="6,0,-5,0" ToolTip="Действия с сообщением"/>
+      <TextBlock DockPanel.Dock="Right" Text="{Binding Stamp}" Margin="20,0,0,0"
+                 FontSize="12" Foreground="{DynamicResource Secondary}"/>
+      <TextBlock x:Name="Name" Text="{Binding Sender}" FontSize="15" FontWeight="SemiBold"
+                 Foreground="{DynamicResource Accent}" TextTrimming="CharacterEllipsis"/>
+     </DockPanel>
+     <TextBlock x:Name="Body" Text="{Binding Body}" FontSize="16" TextWrapping="Wrap" Foreground="{DynamicResource Ink}"/>
+     <Grid x:Name="Photo" HorizontalAlignment="Left" Visibility="Collapsed" Margin="0,7,0,0">
+      <Border Width="{Binding PhotoWidth}" Height="{Binding PhotoHeight}" CornerRadius="10"
+              RenderOptions.BitmapScalingMode="HighQuality">
+       <Border.Background><ImageBrush ImageSource="{Binding Thumb}" Stretch="Uniform"/></Border.Background>
+      </Border>
+      <Button HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="7" Background="#BC152840" Foreground="White"
+              FontFamily="Segoe MDL2 Assets" FontWeight="Normal" Padding="9" Content="&#xE896;" ToolTip="Сохранить оригинал"
+              Command="{x:Static local:MainWindow.SavePhotoCommand}" CommandParameter="{Binding}"/>
+     </Grid>
+    </StackPanel>
+   </local:MessageBubble>
+  </DockPanel>
+  <DataTemplate.Triggers>
+   <DataTrigger Binding="{Binding Tint}" Value="1"><Setter TargetName="Name" Property="Foreground" Value="{DynamicResource Orange}"/></DataTrigger>
+   <DataTrigger Binding="{Binding Tint}" Value="2"><Setter TargetName="Name" Property="Foreground" Value="{DynamicResource Purple}"/></DataTrigger>
+   <DataTrigger Binding="{Binding Tint}" Value="3"><Setter TargetName="Name" Property="Foreground" Value="{DynamicResource Green}"/></DataTrigger>
+   <DataTrigger Binding="{Binding Mine}" Value="True">
+    <Setter TargetName="Row" Property="HorizontalAlignment" Value="Right"/>
+    <Setter TargetName="Bubble" Property="Background" Value="{DynamicResource Own}"/>
+    <Setter TargetName="Bubble" Property="CornerRadius" Value="16,16,4,16"/>
+    <Setter TargetName="Face" Property="Visibility" Value="Collapsed"/>
+    <Setter TargetName="Name" Property="Foreground" Value="{DynamicResource MineText}"/>
+    <Setter TargetName="Actions" Property="Visibility" Value="Visible"/>
+   </DataTrigger>
+   <DataTrigger Binding="{Binding HasPhoto}" Value="True"><Setter TargetName="Photo" Property="Visibility" Value="Visible"/></DataTrigger>
+   <DataTrigger Binding="{Binding Body}" Value=""><Setter TargetName="Body" Property="Visibility" Value="Collapsed"/></DataTrigger>
+  </DataTemplate.Triggers>
+ </DataTemplate>
+</ResourceDictionary>
