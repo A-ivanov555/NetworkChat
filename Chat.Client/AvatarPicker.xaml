@@ -1,0 +1,13 @@
+<Window x:Class="Chat.Client.AvatarPicker" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Выбор аватара"
+ SizeToContent="Height" Width="414" ResizeMode="NoResize" ShowInTaskbar="False"
+ Background="{DynamicResource Paper}" Foreground="{DynamicResource Ink}" FontFamily="Segoe UI"
+ WindowStartupLocation="CenterOwner">
+ <StackPanel Margin="22,18,22,17">
+  <TextBlock Text="Выбрать аватар" FontSize="23" FontWeight="SemiBold" Margin="3,0,0,15"/>
+  <UniformGrid x:Name="Animals" Columns="3"/>
+  <Button x:Name="UploadButton" Click="Upload" Content="Загрузить своё фото…" Height="40"
+          Margin="3,14,3,3" Background="{DynamicResource Soft}"/>
+  <Button Content="Отмена" IsCancel="True" Margin="3,4,3,0"/>
+ </StackPanel>
+</Window>
