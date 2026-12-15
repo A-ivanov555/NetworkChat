@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Чат — сервер и клиент" type="CompoundRunConfigurationType">
+    <toRun name="Чат — сервер" type="DotNetProject" />
+    <toRun name="Чат — клиент" type="DotNetProject" />
+    <method v="2" />
+  </configuration>
+</component>
